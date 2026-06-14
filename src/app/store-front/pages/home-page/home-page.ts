@@ -1,0 +1,30 @@
+import { Component, inject } from '@angular/core';
+import { ProductCard } from '@products/components/product-card/product-card';
+import { ProductsService } from '@products/services/products.service';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { Pagination } from "@shared/components/pagination/pagination";
+
+import { PaginationService } from '@shared/components/pagination/pagination.service';
+
+@Component({
+  selector: 'app-home-page',
+  standalone: true,
+  imports: [ProductCard, Pagination],
+  templateUrl: './home-page.html',
+})
+export class HomePage {
+
+  productsService = inject(ProductsService);
+
+  paginationService = inject(PaginationService);
+
+  productResource = rxResource(
+    {
+      params: () => ({ page: this.paginationService.currentPage() }),
+      stream: ({ params }) => (this.productsService.getProducts({ offset: (params.page - 1) * 10, limit: 10 })),
+
+    }
+
+
+  )
+}

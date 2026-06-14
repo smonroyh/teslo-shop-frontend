@@ -1,0 +1,12 @@
+<div class="join flex justify-center items-center">
+
+    @for (page of getPagesList(); track page) {
+
+    <button (click)="activePage.set(page)" [class.btn-primary]="page==activePage()" class="join-item btn"
+        [routerLink]="[]" , [queryParams]="{page : page}">{{page}}</button>
+    }
+    @empty {
+    <p>No hay pages</p>
+    }
+
+</div>

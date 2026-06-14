@@ -1,0 +1,35 @@
+<h1>Listado de productos</h1>
+
+<h3 class="text-lg">
+    Total de productos
+    <span class="text-accent">{{productsResource.value()?.count}}</span>
+</h3>
+
+<div class="divider"></div>
+
+
+<!-- Pagination -->
+<div class="flex gap-2 items-center item-center h-20">
+
+    <app-pagination [currentPage]="this.paginationService.currentPage()"
+        [pages]="this.productsResource.value()?.pages ?? 0"></app-pagination>
+
+    <select #selectTag (change)="productPerPages.set(+selectTag.value)" class="select select-bordered w-32">
+        <option value="10">10</option>
+        <option value="20">20</option>
+        <option value="50">50</option>
+        <option value="100">100</option>
+    </select>
+
+    <div class="flex flex-1"></div>
+
+    <button class="btn btn-primary" routerLink="/admin/products/new">
+        Nuevo producto
+    </button>
+</div>
+
+<!-- Listado -->
+@if (productsResource.hasValue()) {
+
+<product-table [products]="productsResource.value().products"></product-table>
+}
